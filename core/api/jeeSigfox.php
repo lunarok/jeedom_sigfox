@@ -17,8 +17,6 @@
  */
 require_once dirname(__FILE__) . "/../../../../core/php/core.inc.php";
 
-log::add('sigfox', 'debug', 'Event : ' . init('data') . ' pour ' . init('id'));
-
 if (!jeedom::apiAccess(init('apikey'), 'sigfox')) {
  echo __('Clef API non valide, vous n\'êtes pas autorisé à effectuer cette action (sigfox)', __FILE__);
  die();
@@ -38,7 +36,7 @@ if (!is_object($cmd)) {
 
 log::add('sigfox', 'debug', 'Event : ' . init('data') . ' pour ' . init('id'));
 
-$eqLogic->setConfiguration('time', date('d/m/y H:i:s',init('time')));
+$eqLogic->setConfiguration('time', date('d/m/y H:i:s', is_numeric(init('time')) ? intval(init('time')) : time()));
 $eqLogic->setConfiguration('rssi', init('rssi'));
 $eqLogic->save();
 $cmd->event(init('data'));
